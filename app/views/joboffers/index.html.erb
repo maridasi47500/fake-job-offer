@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Joboffers</h1>
+
+<div id="joboffers" class="row row-cols-1 row-cols-md-3 g-4">
+  <% @joboffers.each do |joboffer| %>
+    <%= render joboffer %>
+  <% end %>
+</div>
+
+<%= link_to "New joboffer", new_joboffer_path %>

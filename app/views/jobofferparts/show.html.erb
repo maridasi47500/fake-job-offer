@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @jobofferpart %>
+
+<div>
+  <%= link_to "Edit this jobofferpart", edit_jobofferpart_path(@jobofferpart) %> |
+  <%= link_to "Back to jobofferparts", jobofferparts_path %>
+
+  <%= button_to "Destroy this jobofferpart", @jobofferpart, method: :delete %>
+</div>

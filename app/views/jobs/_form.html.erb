@@ -1,0 +1,42 @@
+<h3>
+<%=job.name%>
+</h3>
+<%= form_with(model: job) do |form| %>
+  <% if job.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(job.errors.count, "error") %> prohibited this job from being saved:</h2>
+
+      <ul>
+        <% job.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display: block" %>
+    <%= form.text_field :description %>
+  </div>
+<%=form.fields_for :jobhasskills do |f|%>
+  <tr>
+<td><%=f.object.skill.name%></td>
+<td>
+    <%= f.label :jobofferpart_id, "partie de l'offre d'emploi: ", style: "display: block" %>
+    <%= f.select :jobofferpart_id, [""]+ Jobofferpart.all.collect{|g|[g.name, g.id]} %>
+</td>
+</tr>
+
+  </div>
+<%end%>
+
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

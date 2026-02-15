@@ -1,0 +1,60 @@
+  <div class="col">
+    <div class="card h-100">
+      <div class="card-body">
+        <h5 class="card-title"><%=joboffer.title%></h5>
+  <p>
+    <span class="badge rounded-pill text-bg-<%= joboffer.fakeoffer ? "danger" : "success" %>">
+    <%= joboffer.fakeoffer ? "Fake" : "Real" %>
+</span>
+
+  </p>
+<%if joboffer.fakeoffer%>
+<%joboffer.job.jobofferparts.distinct.each do |j|%>
+<p><%=j.name%></p>
+<%j.skills.each do |s|%>
+<p><%=s.name%></p>
+<%end%>
+<%end%>
+<%else%>
+
+    <%= simple_format(joboffer.description, class: "card-text") %>
+<%end%>
+
+  <p>
+    <strong>Lat:</strong>
+    <%= joboffer.lat %>
+  </p>
+
+  <p>
+    <strong>Lon:</strong>
+    <%= joboffer.lon %>
+  </p>
+
+  <p>
+    <strong>Datefin:</strong>
+    <%= joboffer.datefin %>
+  </p>
+
+  <p>
+    <strong>Job:</strong>
+    <%= joboffer.job_id %>
+  </p>
+
+
+      </div>
+    </div>
+  </div>
+<div id="<%= dom_id joboffer %>">
+  <p>
+    <strong>Title:</strong>
+    <%= joboffer.title %>
+  </p>
+
+  <p>
+    <strong>Description:</strong>
+    
+  </p>
+
+
+
+</div>
