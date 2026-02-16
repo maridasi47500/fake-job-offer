@@ -23,6 +23,7 @@
     <%= form.label :description, style: "display: block" %>
     <%= form.text_field :description %>
   </div>
+  <table>
 <%=form.fields_for :jobhasskills do |f|%>
   <tr>
 <td><%=f.object.skill.name%></td>
@@ -32,8 +33,9 @@
 </td>
 </tr>
 
-  </div>
+
 <%end%>
+  </table>
 
 
   <div>

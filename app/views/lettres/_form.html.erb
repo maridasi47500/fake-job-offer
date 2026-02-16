@@ -1,0 +1,28 @@
+<%= form_with(model: lettre) do |form| %>
+  <% if lettre.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(lettre.errors.count, "error") %> prohibited this lettre from being saved:</h2>
+
+      <ul>
+        <% lettre.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+<p>
+il y a pllusieurs parties de l'offre d'emploi , là ou je veux inserer une liste dans les parties des offres d'emploi, j'insere quelque chose comme <code><partie-de-l-offre></code> (<%=Jobofferpart.all.map(&:name).map{|g|"<"+g.parameterize+">"}.to_sentence%>).
+</p>
+<p>
+j'insere quelque chose comme <code><%="<monposte> et <entreprise>"%></code> là ou il y a le nom du metier.
+</p>
+  <div>
+    <%= form.label :content, style: "display: block" %>
+    <%= form.text_area :content, style: "width:100%;height:500px;" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

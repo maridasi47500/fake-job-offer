@@ -1,0 +1,2 @@
+class Lettre < ApplicationRecord
+end

@@ -10,6 +10,12 @@ class JobsController < ApplicationController
   def show
   end
   def fakejoboffer
+    @joboffer=Joboffer.new(job_id: @job.id, title: @job.name, fakeoffer: true)
+    if @joboffer.save
+      redirect_to @joboffer
+    else
+      redirect_to fakejoboffer_job_path(@job)
+    end
   end
 
   # GET /jobs/new

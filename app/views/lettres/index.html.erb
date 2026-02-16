@@ -1,0 +1,14 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Lettres</h1>
+
+<div id="lettres">
+  <% @lettres.each do |lettre| %>
+    <%= render lettre %>
+    <p>
+      <%= link_to "Show this lettre", lettre %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New lettre", new_lettre_path %>

@@ -1,9 +1,13 @@
 Rails.application.routes.draw do
+  resources :applications
+  resources :lettres
   resources :joboffers do
     get "jobofferparts"
   end
   resources :jobs do
-    get "fakejoboffer"
+    member do
+      get "fakejoboffer"
+    end
   end
   resources :jobofferparts
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

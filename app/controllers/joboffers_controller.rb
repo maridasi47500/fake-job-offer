@@ -68,6 +68,6 @@ class JoboffersController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def joboffer_params
-      params.require(:joboffer).permit(:title, :description, :lat, :lon, :datefin, :job_id, :fakeoffer)
+      params.require(:joboffer).permit(:title, :description, :lat, :lon, :datefin, :job_id, :fakeoffer, :jobofferhasskills_attributes => {})
     end
 end

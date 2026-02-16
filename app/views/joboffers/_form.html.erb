@@ -45,17 +45,27 @@
     <%= form.label :fakeoffer, style: "display: block" %>
     <%= form.check_box :fakeoffer %>
   </div>
+<table>
 <%=form.fields_for :jobofferhasskills do |f|%>
-  <div>
-<span><%=f.object.skill.name%></span>
-<span><%=f.object.joboffer.job.name%></span>
-    <%= f.label :jobskill_id, style: "display: block" %>
+  <tr>
+<td><%=f.object.skill.name%></td>
+<td><%=f.object.joboffer.job.name%></td>
+ <td>   <%= f.label :jobskill_id, style: "display: block" %>
 <%j=Jobofferpart.new(name: "aucune skill sélectionnee")%>
-<%j.skills.new(name: "aucune skill")%>
-    <%= f.select :jobskill_id, option_groups_from_collection_for_select([j]+f.object.joboffer.job.jobofferparts.distinct, :skills, :name, :id, :name) %>
-
-  </div>
+<%skill1=Skill.new(name: "aucune skill")%>
+<%urskill=j.jobhasskills.new%>
+<%urskill.skill=skill1%>
+    <%jobofferparts=f.object.joboffer.job.jobofferparts.distinct.to_a %>
+<%jobofferparts.map! do |x|%>
+<%x.job_id=joboffer.job_id%>
+<%x%>
 <%end%>
+    <%= f.select :jobskill_id, option_groups_from_collection_for_select([j]+jobofferparts, :myskills, :name, :id, :name) %>
+</td>
+
+  </tr>
+<%end%>
+</table>
 
 
   <div>

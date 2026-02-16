@@ -1,0 +1,27 @@
+<%= form_with(model: application) do |form| %>
+  <% if application.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(application.errors.count, "error") %> prohibited this application from being saved:</h2>
+
+      <ul>
+        <% application.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%#= form.label :joboffer_id, style: "display: block" %>
+    <%= form.hidden_field :joboffer_id %>
+  </div>
+
+  <div>
+    <%= form.label :content, style: "display: block" %>
+    <%= form.text_area :content, style: "width: 100%;height:500px;" %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

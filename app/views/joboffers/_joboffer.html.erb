@@ -9,10 +9,18 @@
 
   </p>
 <%if joboffer.fakeoffer%>
-<%joboffer.job.jobofferparts.distinct.each do |j|%>
-<p><%=j.name%></p>
-<%j.skills.each do |s|%>
-<p><%=s.name%></p>
+
+<%myskillids=joboffer.job.skill_ids%>
+<%myskills=joboffer.jobofferhasskills.to_a.select{|g|g.try(:jobskill)}.group_by{|x|x.jobskill.jobhasskills[0].try(:jobofferpart) }%>
+<%if myskills.length > 0%>
+
+<%myskills.each do |jobpart, s|%>
+<%next if !jobpart%>
+<p><%=jobpart.name%></p>
+<%s.each do |hey|%>
+<p><%=hey.skill.name%></p>
+<%end%>
+
 <%end%>
 <%end%>
 <%else%>
@@ -39,22 +47,11 @@
     <strong>Job:</strong>
     <%= joboffer.job_id %>
   </p>
+  <p>
+<%=link_to "voir l'offre", joboffer%>
+  </p>
 
 
       </div>
     </div>
   </div>
-<div id="<%= dom_id joboffer %>">
-  <p>
-    <strong>Title:</strong>
-    <%= joboffer.title %>
-  </p>
-
-  <p>
-    <strong>Description:</strong>
-    
-  </p>
-
-
-
-</div>

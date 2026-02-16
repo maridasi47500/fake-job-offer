@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @lettre %>
+
+<div>
+  <%= link_to "Edit this lettre", edit_lettre_path(@lettre) %> |
+  <%= link_to "Back to lettres", lettres_path %>
+
+  <%= button_to "Destroy this lettre", @lettre, method: :delete %>
+</div>

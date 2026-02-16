@@ -1,0 +1,2 @@
+module LettresHelper
+end

@@ -12,8 +12,11 @@
   </head>
 
   <body>
-<%=link_to "job", jobs_path%>
-<%=link_to "job offers", joboffers_path%>
+<%=link_to "job", jobs_path%> |
+<%=link_to "add a new job ", new_job_path%> |
+<%=link_to "job offers", joboffers_path%> |
+<%=link_to "add a new job offer", new_joboffer_path%> |
+<%=link_to "add a new letter style", new_lettre_path%> |
 <%=link_to "job offer parts", jobofferparts_path%>
     <%= yield %>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

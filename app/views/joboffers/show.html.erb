@@ -1,6 +1,31 @@
 <p style="color: green"><%= notice %></p>
 
 <%= render @joboffer %>
+ <div class="chip">
+  <img src="/pic1.png" alt="Person" width="96" height="96">
+  Anne Honyme
+</div> 
+<%Lettre.all.each do |letter|%>
+<%@content=letter.content%>
+<%myskillids=@joboffer.job.skill_ids%>
+<%myskills=@joboffer.jobofferhasskills.to_a.select{|g|g.try(:jobskill)}.group_by{|x|x.jobskill.jobhasskills[0].try(:jobofferpart) }%>
+<%if myskills.length > 0%>
+
+<%myskills.each do |jobpart, s|%>
+<%next if !jobpart%>
+<%@content=@content.gsub("<"+jobpart.name.parameterize+">", s.map{|g|g.skill.name}.take(3).to_sentence)%>
+
+
+<%end%>
+<%end%>
+
+<%@content=@content.gsub("<monposte>", @joboffer.job.name)%>
+<%= render "applications/form", application: Application.new(joboffer_id: @joboffer.id, content: @content) %>
+
+<%end%>
+
+ 
+
 
 <div>
   <%= link_to "Edit this joboffer", edit_joboffer_path(@joboffer) %> |

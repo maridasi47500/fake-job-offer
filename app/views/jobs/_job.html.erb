@@ -8,5 +8,24 @@
     <strong>Description:</strong>
     <%= job.description %>
   </p>
+<%job.jobofferparts.distinct.each do |x|%>
+<%x.job_id=job.id%>
+<h6>
+<%=x.name%>
+</h6>
+<ul>
+<%x.myskills.each do |y|%>
+<li>
+<%=y.name%>
+</li>
+<%end%>
+</ul>
+<%end%>
+
+
+  <p>
+    <strong>Créer une fake offre d'emploi</strong>
+    <%= link_to job.name, fakejoboffer_job_path(job) %>
+  </p>
 
 </div>
